@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
-  <title>1win Token • Фарминг и Airdrop</title>
-  <!-- Фавикон (иконка вкладки) -->
+  <title>1win Token • Farming & Airdrop</title>
+  <!-- Favicon -->
   <link rel="icon" type="image/png" href="https://i.supaimg.com/cd56b1ab-75bd-442d-ab5c-c9b54a585d5d/49727a6e-e95d-4dce-bc56-91c2ba38d09d.jpg">
   <style>
     * {
@@ -23,7 +23,7 @@
       position: relative;
     }
 
-    /* Переливающийся фон с вашим изображением — теперь фон хорошо виден */
+    /* Фон с изображением */
     body::before {
       content: "";
       position: fixed;
@@ -36,11 +36,11 @@
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      opacity: 0.7;  /* Сделал фон хорошо видимым */
+      opacity: 0.7;
       pointer-events: none;
     }
 
-    /* Динамичный градиент — легкий, чтобы не перекрывать фон */
+    /* Градиент */
     body::after {
       content: "";
       position: fixed;
@@ -59,18 +59,44 @@
       100% { background: radial-gradient(circle at 80% 70%, rgba(20, 40, 100, 0.5), rgba(0, 5, 35, 0.7)); }
     }
 
-    /* Главный контейнер */
     .container {
-      max-width: 480px;
+      max-width: 520px;
       margin: 0 auto;
       position: relative;
       z-index: 2;
     }
 
-    /* Заголовок с аватаркой — используем ту же фоновую картинку */
+    /* Language selector */
+    .lang-selector {
+      position: absolute;
+      top: 0;
+      right: 0;
+      z-index: 10;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 6px 12px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      border: 1px solid rgba(0, 230, 118, 0.4);
+    }
+    .lang-selector select {
+      background: transparent;
+      color: white;
+      border: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+    }
+    .lang-selector select option {
+      background: #0a0f2a;
+      color: white;
+    }
+
     .hero {
       text-align: center;
       margin-bottom: 24px;
+      margin-top: 20px;
     }
 
     .hero-icon {
@@ -118,7 +144,6 @@
       color: #CCE4FF;
     }
 
-    /* Блоки */
     .card {
       background: rgba(12, 20, 45, 0.65);
       backdrop-filter: blur(12px);
@@ -165,7 +190,6 @@
       margin-bottom: 8px;
     }
 
-    /* Зелёные кнопки */
     .btn {
       display: block;
       width: 100%;
@@ -218,79 +242,342 @@
       font-size: 0.95rem;
     }
 
+    .promo-block {
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 16px 20px;
+      margin: 20px 0 16px;
+      text-align: center;
+      border: 2px solid #FFD700;
+      font-weight: bold;
+    }
+    .promo-code {
+      font-size: 1.5rem;
+      letter-spacing: 2px;
+      color: #FFD700;
+      background: #000000aa;
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 60px;
+      margin-top: 8px;
+      font-family: monospace;
+    }
+
     footer {
       text-align: center;
       font-size: 0.7rem;
       color: #99a8cc;
       margin-top: 30px;
     }
-
-    hr {
-      margin: 20px 0;
-      border-color: rgba(255,255,255,0.1);
-    }
   </style>
 </head>
 <body>
-<div class="container">
+<div class="container" style="position: relative;">
+  <!-- Language selector -->
+  <div class="lang-selector">
+    <select id="languageSwitcher">
+      <option value="en">🇬🇧 English</option>
+      <option value="ru">🇷🇺 Русский</option>
+      <option value="es">🇪🇸 Español</option>
+      <option value="pt">🇵🇹 Português</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="de">🇩🇪 Deutsch</option>
+      <option value="it">🇮🇹 Italiano</option>
+      <option value="tr">🇹🇷 Türkçe</option>
+      <option value="ar">🇸🇦 العربية</option>
+      <option value="hi">🇮🇳 हिन्दी</option>
+      <option value="bn">🇧🇩 বাংলা</option>
+      <option value="vi">🇻🇳 Tiếng Việt</option>
+      <option value="th">🇹🇭 ไทย</option>
+      <option value="id">🇮🇩 Indonesia</option>
+    </select>
+  </div>
+
   <div class="hero">
     <div class="hero-icon">
-      <!-- Фотография из фона же используется как аватарка -->
-      <img src="https://i.supaimg.com/cd56b1ab-75bd-442d-ab5c-c9b54a585d5d/49727a6e-e95d-4dce-bc56-91c2ba38d09d.jpg" alt="аватар токен">
+      <img src="https://i.supaimg.com/cd56b1ab-75bd-442d-ab5c-c9b54a585d5d/49727a6e-e95d-4dce-bc56-91c2ba38d09d.jpg" alt="avatar token">
     </div>
     <h1>1WIN TOKEN</h1>
-    <div class="tagline">⚡ Фармим токены на Solana • Бесплатный Airdrop ⚡</div>
+    <div class="tagline" id="tagline">⚡ Farm tokens on Solana • Free Airdrop ⚡</div>
   </div>
 
-  <!-- КОТ ГОВОРИТ (коротко, захватывающе) -->
-  <div class="cat-voice">
-    🐱 «Стоп! 80 000 алмазов уже у меня. Я в топ-1% игроков. Ты тоже можешь — просто тапай, фарми, получай $1WIN бесплатно. Регистрируйся ↓»
+  <!-- Cat voice -->
+  <div class="cat-voice" id="catVoice">
+    🐱 “Stop! I already have 80,000 gems. I'm in the top 1% of players. You can too — just tap, farm, get $1WIN for free. Register below ↓”
   </div>
 
-  <!-- БЛОК 1: Регистрация на платформе (вторая ссылка из сообщения, про платформу) -->
+  <!-- BLOCK 1: Registration -->
   <div class="card">
-    <h2><span class="step-badge">1</span> Регистрация</h2>
-    <p>Создайте аккаунт на официальной платформе. Это база для получения токенов и реферальной программы. <strong>Регистрация 30 секунд, без вложений</strong>.</p>
+    <h2><span class="step-badge">1</span> <span id="step1Title">Registration</span></h2>
+    <p id="step1Desc">Create an account on the official platform. This is the basis for receiving tokens and the referral program. <strong>Registration takes 30 seconds, no deposits</strong>.</p>
     <ul>
-      <li>✔ Нажмите на зелёную кнопку ниже</li>
-      <li>✔ Пройдите быструю регистрацию</li>
-      <li>✔ Аккаунт автоматически закрепится за нами</li>
+      <li id="step1li1">✔ Click the green button below</li>
+      <li id="step1li2">✔ Complete quick registration</li>
+      <li id="step1li3">✔ Account will be automatically linked to us</li>
     </ul>
-    <a href="https://lkvn.cc/487c3d" class="btn" target="_blank" rel="noopener noreferrer">📱 ПОЛУЧИТЬ ДОСТУП →</a>
+    <a href="https://lkeh.pro/5829be" class="btn" target="_blank" rel="noopener noreferrer" id="btn1Text">📱 GET ACCESS →</a>
   </div>
 
-  <!-- БЛОК 2: Активация бота и фарминг (первая ссылка телеграм) -->
+  <!-- BLOCK 2: Farming -->
   <div class="card">
-    <h2><span class="step-badge">2</span> Фарминг токенов</h2>
-    <p>Перейдите в Telegram-бота, свяжите аккаунты и начинайте копить алмазы. Чем больше алмазов — тем больше доля в <strong>AirDrop $1WIN</strong>.</p>
+    <h2><span class="step-badge">2</span> <span id="step2Title">Token Farming</span></h2>
+    <p id="step2Desc">Go to the Telegram bot, link your accounts and start collecting gems. The more gems, the bigger your share in the <strong>$1WIN Airdrop</strong>.</p>
     <ul>
-      <li>🤖 Ежедневные задания, прокачка города</li>
-      <li>💎 Пассивный доход и рефералы 30%</li>
-      <li>🚀 Листинг на Solana и BNB Chain</li>
+      <li id="step2li1">🤖 Daily tasks, city upgrade</li>
+      <li id="step2li2">💎 Passive income and 30% referrals</li>
+      <li id="step2li3">🚀 Listing on Solana and BNB Chain</li>
     </ul>
-    <a href="https://t.me/OneWinTokenBot/start?startapp=refId6087316538" class="btn" target="_blank" rel="noopener noreferrer">🎮 НАЧАТЬ ИГРУ →</a>
+    <a href="https://t.me/OneWinTokenBot/start?startapp=refId6087316538" class="btn" target="_blank" rel="noopener noreferrer" id="btn2Text">🎮 START GAME →</a>
   </div>
 
-  <!-- ПРАВИЛА УЧАСТИЯ (коротко) -->
-  <div class="rules">
-    <h3>📋 Как участвовать и получить токены:</h3>
-    <ol style="margin-left: 20px; padding-left: 0;">
-      <li>🔹 Зарегистрироваться на платформе (блок №1).</li>
-      <li>🔹 Активировать Telegram-бота (блок №2) — это свяжет аккаунты.</li>
-      <li>🔹 Ежедневно заходить, выполнять задания, приглашать друзей.</li>
-      <li>🔹 Ждать официальный AirDrop и листинг $1WIN.</li>
+  <!-- RULES -->
+  <div class="rules" id="rulesBlock">
+    <h3 id="rulesTitle">📋 How to participate and get tokens:</h3>
+    <ol style="margin-left: 20px; padding-left: 0;" id="rulesList">
+      <li>🔹 Register on the platform (Block #1).</li>
+      <li>🔹 Activate the Telegram bot (Block #2) — this will link your accounts.</li>
+      <li>🔹 Log in daily, complete tasks, invite friends.</li>
+      <li>🔹 Wait for the official Airdrop and $1WIN listing.</li>
     </ol>
-    <p style="margin-top: 12px; font-size: 0.8rem;">✅ Участие полностью бесплатное. Никаких депозитов не требуется.</p>
+    <p style="margin-top: 12px; font-size: 0.8rem;" id="rulesNote">✅ Participation is completely free. No deposits required.</p>
   </div>
 
-  <!-- Доп. инфо для ясности -->
-  <div style="font-size: 0.8rem; background: rgba(0,0,0,0.3); border-radius: 24px; padding: 12px 16px; margin-top: 16px;">
-    <span>🔥 <strong>Что вы получите?</strong> Реальные токены $1WIN на блокчейнах Solana и BNB. После листинга их можно продавать или держать. Проект имеет механизм выкупа и сжигания, что поддерживает ценность.</span>
+  <!-- PROMOCODE BLOCK -->
+  <div class="promo-block">
+    <div id="promoText">🎁 Exclusive promo code for registration:</div>
+    <div class="promo-code">1WINRTP3</div>
+    <div id="promoHint" style="font-size: 0.7rem; margin-top: 8px;">Enter this code during registration on the platform</div>
   </div>
 
-  <footer>
-    <span>© 2026 • Токен-фарминг • Не является инвестиционной рекомендацией</span>
+  <!-- Additional info -->
+  <div style="font-size: 0.8rem; background: rgba(0,0,0,0.3); border-radius: 24px; padding: 12px 16px; margin-top: 16px;" id="extraInfo">
+    🔥 <strong>What will you get?</strong> Real $1WIN tokens on Solana and BNB. After listing you can sell or hold them. The project has buyback and burn mechanisms that support value.
+  </div>
+
+  <footer id="footerText">
+    <span>© 2026 • Token farming • Not investment advice</span>
   </footer>
 </div>
+
+<script>
+  // Translations
+  const translations = {
+    en: {
+      tagline: "⚡ Farm tokens on Solana • Free Airdrop ⚡",
+      catVoice: "🐱 “Stop! I already have 80,000 gems. I'm in the top 1% of players. You can too — just tap, farm, get $1WIN for free. Register below ↓”",
+      step1Title: "Registration",
+      step1Desc: "Create an account on the official platform. This is the basis for receiving tokens and the referral program. <strong>Registration takes 30 seconds, no deposits</strong>.",
+      step1li1: "✔ Click the green button below",
+      step1li2: "✔ Complete quick registration",
+      step1li3: "✔ Account will be automatically linked to us",
+      btn1Text: "📱 GET ACCESS →",
+      step2Title: "Token Farming",
+      step2Desc: "Go to the Telegram bot, link your accounts and start collecting gems. The more gems, the bigger your share in the <strong>$1WIN Airdrop</strong>.",
+      step2li1: "🤖 Daily tasks, city upgrade",
+      step2li2: "💎 Passive income and 30% referrals",
+      step2li3: "🚀 Listing on Solana and BNB Chain",
+      btn2Text: "🎮 START GAME →",
+      rulesTitle: "📋 How to participate and get tokens:",
+      rulesList: [
+        "🔹 Register on the platform (Block #1).",
+        "🔹 Activate the Telegram bot (Block #2) — this will link your accounts.",
+        "🔹 Log in daily, complete tasks, invite friends.",
+        "🔹 Wait for the official Airdrop and $1WIN listing."
+      ],
+      rulesNote: "✅ Participation is completely free. No deposits required.",
+      promoText: "🎁 Exclusive promo code for registration:",
+      promoHint: "Enter this code during registration on the platform",
+      extraInfo: "🔥 <strong>What will you get?</strong> Real $1WIN tokens on Solana and BNB. After listing you can sell or hold them. The project has buyback and burn mechanisms that support value.",
+      footer: "© 2026 • Token farming • Not investment advice"
+    },
+    ru: {
+      tagline: "⚡ Фармим токены на Solana • Бесплатный эйрдроп ⚡",
+      catVoice: "🐱 «Стоп! У меня уже 80 000 алмазов. Я в топ-1% игроков. Ты тоже можешь — просто тапай, фарми, получай $1WIN бесплатно. Регистрируйся ↓»",
+      step1Title: "Регистрация",
+      step1Desc: "Создайте аккаунт на официальной платформе. Это основа для получения токенов и реферальной программы. <strong>Регистрация за 30 секунд, без вложений</strong>.",
+      step1li1: "✔ Нажмите на зелёную кнопку ниже",
+      step1li2: "✔ Пройдите быструю регистрацию",
+      step1li3: "✔ Аккаунт автоматически закрепляется за нами",
+      btn1Text: "📱 ПОЛУЧИТЬ ДОСТУП →",
+      step2Title: "Фарминг токенов",
+      step2Desc: "Зайдите в Telegram-бот, свяжите аккаунты и начинайте копить алмазы. Чем больше алмазов, тем больше доля в <strong>AirDrop $1WIN</strong>.",
+      step2li1: "🤖 Ежедневные задания, прокачка города",
+      step2li2: "💎 Пассивный доход и рефералы 30%",
+      step2li3: "🚀 Листинг на Solana и BNB Chain",
+      btn2Text: "🎮 НАЧАТЬ ИГРУ →",
+      rulesTitle: "📋 Как принять участие и получить токены:",
+      rulesList: [
+        "🔹 Зарегистрируйтесь на платформе (блок №1).",
+        "🔹 Активируйте Telegram-бота (блок №2) — это свяжет ваши аккаунты.",
+        "🔹 Заходи каждый день, выполняй задания, приглашай друзей.",
+        "🔹 Ждите официального AirDrop и листинга $1WIN."
+      ],
+      rulesNote: "✅ Участие полностью бесплатное. Никаких депозитов не требуется.",
+      promoText: "🎁 Уникальный промокод для регистрации:",
+      promoHint: "Введите этот код при регистрации на платформе",
+      extraInfo: "🔥 <strong>Что вы получите?</strong> Реальные токены $1WIN на блокчейнах Solana и BNB. После листинга их можно продать или оставить себе. В проекте предусмотрен механизм выкупа и сжигания токенов, что поддерживает их ценность.",
+      footer: "© 2026 • Токен-фарминг • Не является инвестиционной рекомендацией"
+    },
+    es: {
+      tagline: "⚡ Mina tokens en Solana • Airdrop gratuito ⚡",
+      catVoice: "🐱 “¡Alto! Ya tengo 80,000 gemas. Estoy en el top 1% de jugadores. Tú también puedes — solo toca, cultiva, obtén $1WIN gratis. Regístrate abajo ↓”",
+      step1Title: "Registro",
+      step1Desc: "Crea una cuenta en la plataforma oficial. Esta es la base para recibir tokens y el programa de referidos. <strong>Registro en 30 segundos, sin depósitos</strong>.",
+      step1li1: "✔ Haz clic en el botón verde",
+      step1li2: "✔ Completa el registro rápido",
+      step1li3: "✔ La cuenta se vinculará automáticamente",
+      btn1Text: "📱 OBTENER ACCESO →",
+      step2Title: "Farmeo de tokens",
+      step2Desc: "Ve al bot de Telegram, vincula tus cuentas y comienza a recolectar gemas. Cuantas más gemas, mayor será tu parte en el <strong>Airdrop $1WIN</strong>.",
+      step2li1: "🤖 Tareas diarias, mejora de ciudad",
+      step2li2: "💎 Ingresos pasivos y referidos 30%",
+      step2li3: "🚀 Listado en Solana y BNB Chain",
+      btn2Text: "🎮 COMENZAR JUEGO →",
+      rulesTitle: "📋 ¿Cómo participar y obtener tokens?",
+      rulesList: [
+        "🔹 Regístrate en la plataforma (Bloque #1).",
+        "🔹 Activa el bot de Telegram (Bloque #2) — vinculará tus cuentas.",
+        "🔹 Entra a diario, completa tareas, invita amigos.",
+        "🔹 Espera el Airdrop oficial y el listado de $1WIN."
+      ],
+      rulesNote: "✅ Participación completamente gratuita. No se requieren depósitos.",
+      promoText: "🎁 Código promocional exclusivo para registro:",
+      promoHint: "Ingresa este código al registrarte en la plataforma",
+      extraInfo: "🔥 <strong>¿Qué obtendrás?</strong> Tokens reales $1WIN en Solana y BNB. Después del listado puedes venderlos o mantenerlos. El proyecto tiene mecanismos de recompra y quema que respaldan el valor.",
+      footer: "© 2026 • Farmeo de tokens • No es asesoramiento financiero"
+    },
+    pt: {
+      tagline: "⚡ Farm tokens na Solana • Airdrop gratuito ⚡",
+      catVoice: "🐱 “Pare! Já tenho 80.000 gemas. Estou no top 1% dos jogadores. Você também pode — apenas toque, farme, ganhe $1WIN grátis. Registre-se abaixo ↓”",
+      step1Title: "Registro",
+      step1Desc: "Crie uma conta na plataforma oficial. Esta é a base para receber tokens e o programa de afiliados. <strong>Registro em 30 segundos, sem depósitos</strong>.",
+      step1li1: "✔ Clique no botão verde abaixo",
+      step1li2: "✔ Conclua o registro rápido",
+      step1li3: "✔ A conta será vinculada automaticamente",
+      btn1Text: "📱 OBTER ACESSO →",
+      step2Title: "Farm de tokens",
+      step2Desc: "Vá para o bot do Telegram, vincule suas contas e comece a coletar gemas. Quanto mais gemas, maior sua parte no <strong>Airdrop $1WIN</strong>.",
+      step2li1: "🤖 Tarefas diárias, upgrade da cidade",
+      step2li2: "💎 Renda passiva e 30% de referências",
+      step2li3: "🚀 Listagem na Solana e BNB Chain",
+      btn2Text: "🎮 INICIAR JOGO →",
+      rulesTitle: "📋 Como participar e obter tokens:",
+      rulesList: [
+        "🔹 Registre-se na plataforma (Bloco #1).",
+        "🔹 Ative o bot do Telegram (Bloco #2) — isso vinculará suas contas.",
+        "🔹 Acesse diariamente, complete tarefas, convide amigos.",
+        "🔹 Aguarde o Airdrop oficial e a listagem do $1WIN."
+      ],
+      rulesNote: "✅ Participação totalmente gratuita. Nenhum depósito necessário.",
+      promoText: "🎁 Código promocional exclusivo para registro:",
+      promoHint: "Insira este código ao se registrar na plataforma",
+      extraInfo: "🔥 <strong>O que você receberá?</strong> Tokens reais $1WIN na Solana e BNB. Após a listagem você pode vender ou manter. O projeto tem mecanismos de recompra e queima que sustentam o valor.",
+      footer: "© 2026 • Farm de tokens • Não é aconselhamento financeiro"
+    },
+    // Для остальных языков используем английский как fallback, но для демонстрации добавим ещё французский, немецкий и т.д. (упрощённо)
+    fr: {
+      tagline: "⚡ Farmez des tokens sur Solana • Airdrop gratuit ⚡",
+      catVoice: "🐱 “Stop ! J'ai déjà 80 000 gemmes. Je fais partie du top 1% des joueurs. Vous aussi — tapez, farmez, obtenez $1WIN gratuitement. Inscrivez-vous ci-dessous ↓”",
+      step1Title: "Inscription",
+      step1Desc: "Créez un compte sur la plateforme officielle. C'est la base pour recevoir des tokens et le programme de parrainage. <strong>Inscription en 30 secondes, sans dépôt</strong>.",
+      step1li1: "✔ Cliquez sur le bouton vert ci-dessous",
+      step1li2: "✔ Effectuez une inscription rapide",
+      step1li3: "✔ Le compte sera automatiquement lié",
+      btn1Text: "📱 OBTENIR L'ACCÈS →",
+      step2Title: "Farming de tokens",
+      step2Desc: "Allez sur le bot Telegram, liez vos comptes et commencez à collecter des gemmes. Plus vous avez de gemmes, plus votre part dans l'<strong>Airdrop $1WIN</strong> est grande.",
+      step2li1: "🤖 Tâches quotidiennes, amélioration de la ville",
+      step2li2: "💎 Revenus passifs et parrainage 30%",
+      step2li3: "🚀 Cotation sur Solana et BNB Chain",
+      btn2Text: "🎮 COMMENCER LE JEU →",
+      rulesTitle: "📋 Comment participer et obtenir des tokens :",
+      rulesList: [
+        "🔹 Inscrivez-vous sur la plateforme (Bloc #1).",
+        "🔹 Activez le bot Telegram (Bloc #2) — cela liera vos comptes.",
+        "🔹 Connectez-vous quotidiennement, effectuez des tâches, invitez des amis.",
+        "🔹 Attendez l'Airdrop officiel et la cotation de $1WIN."
+      ],
+      rulesNote: "✅ Participation totalement gratuite. Aucun dépôt requis.",
+      promoText: "🎁 Code promo exclusif pour l'inscription :",
+      promoHint: "Entrez ce code lors de l'inscription sur la plateforme",
+      extraInfo: "🔥 <strong>Qu'obtiendrez-vous ?</strong> De vrais tokens $1WIN sur Solana et BNB. Après la cotation, vous pouvez les vendre ou les conserver. Le projet dispose de mécanismes de rachat et de destruction qui soutiennent la valeur.",
+      footer: "© 2026 • Farming de tokens • Pas un conseil en investissement"
+    },
+    de: {
+      tagline: "⚡ Token farmen auf Solana • Kostenloser Airdrop ⚡",
+      catVoice: "🐱 „Stopp! Ich habe bereits 80.000 Edelsteine. Ich bin unter den besten 1% der Spieler. Du kannst das auch — einfach tippen, farmen, kostenlos $1WIN bekommen. Jetzt registrieren ↓”",
+      step1Title: "Registrierung",
+      step1Desc: "Erstellen Sie ein Konto auf der offiziellen Plattform. Dies ist die Grundlage für den Erhalt von Token und das Empfehlungsprogramm. <strong>Registrierung in 30 Sekunden, keine Einzahlungen</strong>.",
+      step1li1: "✔ Klicken Sie auf den grünen Button",
+      step1li2: "✔ Führen Sie die schnelle Registrierung durch",
+      step1li3: "✔ Konto wird automatisch verknüpft",
+      btn1Text: "📱 ZUGANG ERHALTEN →",
+      step2Title: "Token-Farming",
+      step2Desc: "Gehen Sie zum Telegram-Bot, verknüpfen Sie Ihre Konten und sammeln Sie Edelsteine. Je mehr Edelsteine, desto größer Ihr Anteil am <strong>$1WIN Airdrop</strong>.",
+      step2li1: "🤖 Tägliche Aufgaben, Stadtverbesserung",
+      step2li2: "💎 Passives Einkommen und 30% Empfehlungen",
+      step2li3: "🚀 Listing auf Solana und BNB Chain",
+      btn2Text: "🎮 SPIEL STARTEN →",
+      rulesTitle: "📋 Wie kann man teilnehmen und Token erhalten?",
+      rulesList: [
+        "🔹 Registrieren Sie sich auf der Plattform (Block #1).",
+        "🔹 Aktivieren Sie den Telegram-Bot (Block #2) — dies verknüpft Ihre Konten.",
+        "🔹 Täglich einloggen, Aufgaben erledigen, Freunde einladen.",
+        "🔹 Warten Sie auf den offiziellen Airdrop und das $1WIN-Listing."
+      ],
+      rulesNote: "✅ Teilnahme völlig kostenlos. Keine Einzahlungen erforderlich.",
+      promoText: "🎁 Exklusiver Promo-Code für die Registrierung:",
+      promoHint: "Geben Sie diesen Code bei der Registrierung auf der Plattform ein",
+      extraInfo: "🔥 <strong>Was bekommen Sie?</strong> Echte $1WIN-Token auf Solana und BNB. Nach dem Listing können Sie sie verkaufen oder halten. Das Projekt verfügt über Rückkauf- und Verbrennungsmechanismen, die den Wert stützen.",
+      footer: "© 2026 • Token-Farming • Keine Anlageberatung"
+    },
+    // Для остальных языков (it, tr, ar, hi, bn, vi, th, id) используем английский для простоты, но можно расширить
+  };
+  // Fallback для отсутствующих языков
+  const getTranslation = (lang, key) => {
+    if (translations[lang] && translations[lang][key]) return translations[lang][key];
+    if (translations.en[key]) return translations.en[key];
+    return key;
+  };
+
+  function setLanguage(lang) {
+    document.getElementById("tagline").innerHTML = getTranslation(lang, "tagline");
+    document.getElementById("catVoice").innerHTML = getTranslation(lang, "catVoice");
+    document.getElementById("step1Title").innerHTML = getTranslation(lang, "step1Title");
+    document.getElementById("step1Desc").innerHTML = getTranslation(lang, "step1Desc");
+    document.getElementById("step1li1").innerHTML = getTranslation(lang, "step1li1");
+    document.getElementById("step1li2").innerHTML = getTranslation(lang, "step1li2");
+    document.getElementById("step1li3").innerHTML = getTranslation(lang, "step1li3");
+    document.getElementById("btn1Text").innerHTML = getTranslation(lang, "btn1Text");
+    document.getElementById("step2Title").innerHTML = getTranslation(lang, "step2Title");
+    document.getElementById("step2Desc").innerHTML = getTranslation(lang, "step2Desc");
+    document.getElementById("step2li1").innerHTML = getTranslation(lang, "step2li1");
+    document.getElementById("step2li2").innerHTML = getTranslation(lang, "step2li2");
+    document.getElementById("step2li3").innerHTML = getTranslation(lang, "step2li3");
+    document.getElementById("btn2Text").innerHTML = getTranslation(lang, "btn2Text");
+    document.getElementById("rulesTitle").innerHTML = getTranslation(lang, "rulesTitle");
+    const rulesList = getTranslation(lang, "rulesList");
+    if (Array.isArray(rulesList)) {
+      const items = document.querySelectorAll("#rulesList li");
+      items.forEach((item, idx) => {
+        if (rulesList[idx]) item.innerHTML = rulesList[idx];
+      });
+    }
+    document.getElementById("rulesNote").innerHTML = getTranslation(lang, "rulesNote");
+    document.getElementById("promoText").innerHTML = getTranslation(lang, "promoText");
+    document.getElementById("promoHint").innerHTML = getTranslation(lang, "promoHint");
+    document.getElementById("extraInfo").innerHTML = getTranslation(lang, "extraInfo");
+    document.getElementById("footerText").innerHTML = `<span>${getTranslation(lang, "footer")}</span>`;
+  }
+
+  const switcher = document.getElementById("languageSwitcher");
+  switcher.addEventListener("change", (e) => {
+    setLanguage(e.target.value);
+  });
+  // Установить английский по умолчанию
+  setLanguage("en");
+  switcher.value = "en";
+</script>
 </body>
 </html>
